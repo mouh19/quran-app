@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تلاوات نادرة</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- شاشة البداية -->
+    <div class="splash-screen" id="splashScreen">
+        <div class="splash-content">
+            <i class="fas fa-quran splash-icon"></i>
+            <h1>تلاوات نادرة</h1>
+            <p>لأشهر القراء في العالم الإسلامي</p>
+            <div class="loading-spinner"></div>
+        </div>
+    </div>
+
+    <!-- شريط العنوان -->
+    <header class="app-header">
+        <button class="icon-btn" id="menuBtn" aria-label="القائمة">
+            <i class="fas fa-bars"></i>
+        </button>
+        <h1 class="app-title">
+            <i class="fas fa-quran"></i> تلاوات نادرة
+        </h1>
+        <button class="icon-btn" id="searchToggle" aria-label="بحث">
+            <i class="fas fa-search"></i>
+        </button>
+    </header>
+
+    <!-- شريط البحث -->
+    <div class="search-bar" id="searchBar">
+        <input type="text" id="searchInput" placeholder="ابحث عن قارئ أو سورة...">
+        <button class="icon-btn" id="closeSearch">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <!-- القائمة الجانبية -->
+    <nav class="side-menu" id="sideMenu">
+        <div class="menu-overlay" id="menuOverlay"></div>
+        <div class="menu-content">
+            <div class="menu-header">
+                <i class="fas fa-quran fa-2x"></i>
+                <h2>القائمة</h2>
+            </div>
+            <ul class="menu-list">
+                <li class="menu-item active" data-tab="home">
+                    <i class="fas fa-home"></i> الرئيسية
+                </li>
+                <li class="menu-item" data-tab="allReciters">
+                    <i class="fas fa-microphone-alt"></i> جميع القراء
+                </li>
+                <li class="menu-item" data-tab="favorites">
+                    <i class="fas fa-heart"></i> المفضلة
+                </li>
+                <li class="menu-item" data-tab="downloaded">
+                    <i class="fas fa-download"></i> التحميلات
+                </li>
+                <li class="menu-divider"></li>
+                <li class="menu-item" id="themeToggle">
+                    <i class="fas fa-moon"></i> الوضع الليلي
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content" id="mainContent">
+        <!-- القسم الرئيسي -->
+        <section class="section active" id="homeSection">
+            <h2 class="section-title">
+                <i class="fas fa-fire"></i> التلاوات النادرة
+            </h2>
+            <div class="recitations-list" id="allRecitationsList"></div>
+        </section>
+
+        <!-- قسم جميع القراء (فلترة) -->
+        <section class="section" id="allRecitersSection"></section>
+
+        <!-- قسم المفضلة -->
+        <section class="section" id="favoritesSection">
+            <div class="empty-state" id="emptyFavorites">
+                <i class="fas fa-heart-broken"></i>
+                <p>لم تضف أي تلاوة للمفضلة بعد</p>
+            </div>
+        </section>
+
+        <!-- قسم التحميلات -->
+        <section class="section" id="downloadedSection">
+            <div class="empty-state" id="emptyDownloads">
+                <i class="fas fa-download"></i>
+                <p>لم تقم بتحميل أي تلاوة بعد</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- المشغل المصغر (يظهر في الأسفل) -->
+    <div class="mini-player" id="miniPlayer">
+        <div class="mini-player-content" id="miniPlayerContent">
+            <div class="mini-info">
+                <span class="mini-title" id="miniTitle">اختر تلاوة</span>
+                <span class="mini-reciter" id="miniReciter"></span>
+            </div>
+            <div class="mini-controls">
+                <button class="icon-btn" id="miniFavorite">
+                    <i class="far fa-heart"></i>
+                </button>
+                <button class="icon-btn play-pause-btn" id="miniPlayPause">
+                    <i class="fas fa-play"></i>
+                </button>
+            </div>
+        </div>
+        <div class="mini-progress" id="miniProgress"></div>
+    </div>
+
+    <!-- المشغل الكامل -->
+    <div class="full-player" id="fullPlayer">
+        <button class="close-full" id="closeFullPlayer">
+            <i class="fas fa-chevron-down"></i>
+        </button>
+        
+        <div class="full-player-content">
+            <div class="artwork">
+                <div class="artwork-circle" id="artworkCircle">
+                    <i class="fas fa-quran fa-3x"></i>
+                </div>
+            </div>
+            
+            <div class="track-info">
+                <h2 id="fullTitle">اختر تلاوة</h2>
+                <p id="fullReciter"></p>
+            </div>
+
+            <!-- شريط التقدم مع الوقت -->
+            <div class="progress-container">
+                <span class="time" id="currentTime">00:00</span>
+                <div class="progress-bar" id="progressBar">
+                    <div class="progress-fill" id="progressFill"></div>
+                    <div class="progress-handle" id="progressHandle"></div>
+                </div>
+                <span class="time" id="durationTime">00:00</span>
+            </div>
+
+            <!-- أزرار التحكم الرئيسية -->
+            <div class="main-controls">
+                <button class="control-btn" id="shuffleBtn" title="عشوائي"><i class="fas fa-random"></i></button>
+                <button class="control-btn skip-btn" id="skipBack10" title="تقدم 10 ثواني للخلف">
+                    <i class="fas fa-backward"></i><span class="skip-text">10</span>
+                </button>
+                <button class="control-btn play-btn" id="playBtn">
+                    <i class="fas fa-play fa-2x"></i>
+                </button>
+                <button class="control-btn skip-btn" id="skipForward5" title="تقدم 5 ثواني للأمام">
+                    <i class="fas fa-forward"></i><span class="skip-text">5</span>
+                </button>
+                <button class="control-btn" id="repeatBtn" title="تكرار"><i class="fas fa-redo"></i></button>
+            </div>
+
+            <!-- أزرار إضافية -->
+            <div class="extra-controls">
+                <button class="control-btn small" id="speedBtn">
+                    <i class="fas fa-tachometer-alt"></i> <span id="speedLabel">1x</span>
+                </button>
+                <button class="control-btn small" id="timerBtn">
+                    <i class="fas fa-clock"></i> <span id="timerLabel">مؤقت</span>
+                </button>
+                <button class="control-btn small" id="downloadBtn">
+                    <i class="fas fa-download"></i>
+                </button>
+                <button class="control-btn small" id="fullFavoriteBtn">
+                    <i class="far fa-heart"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- قائمة التشغيل -->
+        <div class="playlist-panel">
+            <h3>قائمة التشغيل</h3>
+            <div class="playlist-list" id="playlistItems"></div>
+        </div>
+    </div>
+
+    <!-- نوافذ منبثقة (مودال) للسرعة والمؤقت -->
+    <div class="modal" id="speedModal">
+        <div class="modal-content">
+            <h3>سرعة التشغيل</h3>
+            <div class="speed-options">
+                <button data-speed="0.5">0.5x</button>
+                <button data-speed="0.75">0.75x</button>
+                <button data-speed="1" class="active">1x</button>
+                <button data-speed="1.25">1.25x</button>
+                <button data-speed="1.5">1.5x</button>
+                <button data-speed="2">2x</button>
+            </div>
+            <button class="close-modal">إغلاق</button>
+        </div>
+    </div>
+
+    <div class="modal" id="timerModal">
+        <div class="modal-content">
+            <h3>مؤقت الإيقاف التلقائي</h3>
+            <div class="timer-options">
+                <button data-minutes="15">15 دقيقة</button>
+                <button data-minutes="30">30 دقيقة</button>
+                <button data-minutes="45">45 دقيقة</button>
+                <button data-minutes="60">60 دقيقة</button>
+                <button data-minutes="90">90 دقيقة</button>
+                <button data-minutes="0">إلغاء المؤقت</button>
+            </div>
+            <button class="close-modal">إغلاق</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

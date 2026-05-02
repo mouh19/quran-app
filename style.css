@@ -1,0 +1,39 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #ffffff;
+    --surface: #f8f9fa;
+    --text: #212529;
+    --text-secondary: #6c757d;
+    --primary: #1e6f5c;
+    --primary-light: #e8f5e9;
+    --accent: #d4a017;
+    --border: #dee2e6;
+    --shadow: 0 2px 8px rgba(0,0,0,0.1);
+    --radius: 16px;
+    --transition: 0.3s ease;
+}
+
+.dark-mode {
+    --bg: #121212;
+    --surface: #1e1e1e;
+    --text: #e0e0e0;
+    --text-secondary: #aaaaaa;
+    --border: #333;
+    --shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    transition: background var(--transition), color var(--transition);
+    padding-bottom: 80px; /* للمشغل المصغر */
+}
+
+/* ... ستكمل التنسيقات الكاملة في الملف الفعلي ... */
